@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Order Confirmation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+  text-align: center !important;
+}
+
+  .wrapper {
+  max-width: 650px;
+  margin: 0 auto !important;
+  background: #ffffff;
+  text-align: left; 
+}
+
+  .top-logo { background:#000; text-align:center; padding:20px; }
+  .menu-bar { background:#DF6D62; text-align:center; padding:12px 0; }
+  .menu-bar a { color:white; text-decoration:none; font-size:14px; font-weight:600; margin:0 18px; display:inline-block; }
+
+  .section-title { font-weight:700; padding:15px; border-bottom:2px dotted #ccc; font-size:16px; }
+  .line { border-top:2px dotted #ccc; margin:10px 0; }
+  .total-table td { padding:6px 0; font-size:14px; }
+
+  /* STATUS BAR — POLISHED */
+  .status-icons td img {
+    width:42px;
+    height:auto;
+  }
+
+  .status-labels td {
+    font-size:14px;
+    font-weight:500;
+    padding-top:6px;
+    color:#444;
+  }
+
+  .status-labels .active {
+    color:#000;
+    font-weight:700;
+  }
+
+  /* Product Summary Item Row */
+  .item-row {
+    width:100%;
+    margin-bottom:20px;
+    border-bottom:1px solid #eee;
+    padding-bottom:12px;
+  }
+
+  .item-image {
+    width:100px;
+    height:auto;
+    border-radius:6px;
+  }
+
+  .item-title {
+    font-size:15px;
+    font-weight:600;
+    color:#000;
+    text-decoration:none;
+    line-height:20px;
+  }
+
+  .item-qty {
+    font-size:13px;
+    color:#666;
+    margin-top:4px;
+  }
+
+  .item-price {
+    font-size:16px;
+    font-weight:700;
+    color:#000;
+    text-align:right;
+    white-space:nowrap;
+  }
+
+  .active { 
+    font-weight:700 !important; 
+    color:#000 !important; 
+  }
+  
+  @media (max-width:480px) {
+    .item-image { width:80px; }
+    .item-price { font-size:14px; }
+    .status-icons td img { width:36px; }
+    .status-labels td { font-size:12px; }
+  }
+</style>
+
+</head>
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" 
+  style="background:#f4f4f4; padding:0; margin:0;">
+
+ <tr>
+    <td align="center">
+
+   <!-- CENTERED MAIN WRAPPER -->
+      <table width="650" cellpadding="0" cellspacing="0" border="0"
+        style="margin:0 auto; background:#ffffff; text-align:left;">
+
+  <!-- HEADER -->
+  <tr><td class="top-logo">
+    <img src="https://cdn11.bigcommerce.com/s-jlmaubflvk/images/stencil/original/image-manager/venue-white-logo.png" width="160">
+  </td></tr>
+
+  <!-- MENU -->
+  <tr><td class="menu-bar">
+    <a href="{{ordersLink}}">Your Orders</a>
+    <a href="{{accountLink}}">Your Account</a>
+    <a href="{{buyAgainLink}}">Buy Again</a>
+  </td></tr>
+
+  <!-- GREETING -->
+  <tr><td style="padding:20px; text-align:center; font-size:18px; font-weight:600;">
+    Thanks for your order, {{customerName}}
+  </td></tr>
+
+  <!-- PROGRESS BAR SECTION -->
+    <tr>
+      <td style="padding:15px 25px 0; text-align:center;">
+
+        <!-- Single Progress Bar Image -->
+        <img src="{{progressBar}}" 
+            style="width:100%; max-width:600px; display:block; margin:0 auto;">
+
+        <!-- Status Labels -->
+        <table width="100%" style="margin-top:8px; font-family:Montserrat, sans-serif; font-size:14px;">
+          <tr>
+            <td align="center" class="{{labelOrdered}}">Ordered</td>
+            <td align="center" class="{{labelShipped}}">Shipped</td>
+            <td align="center" class="{{labelOut}}">Out for delivery</td>
+            <td align="center" class="{{labelDelivered}}">Delivered</td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+
+
+  <!-- ORDER NUMBER -->
+  <tr><td class="section-title">Order #{{orderId}}</td></tr>
+
+  <!-- Order date and time -->
+  <tr>
+  <td class="section-title" style="font-size:16px; font-weight:700;">
+    <div style="font-size:13px; font-weight:400; color:#555; margin-top:4px;">
+      Ordered on: <b>{{orderDate}}</b> at <b>{{orderTime}}</b>
+    </div>
+    <div style="font-size:13px; font-weight:400; color:#008c8b; margin-top:2px;">
+      Your Order is arriving on: <b>{{arrivingDate}}</b>
+    </div>
+  </td>
+  </tr>
+
+  <!-- BILLING ADDRESS -->
+  <tr><td style="padding:15px; font-size:14px; line-height:22px;">
+    {{billingAddress}}
+  </td></tr>
+
+  <!-- PRODUCT SUMMARY TITLE -->
+  <tr><td class="section-title">
+    <table width="100%"><tr>
+      <td><b>Product Summary</b></td>
+      <td align="right">
+        <a href="{{reviewOrderLink}}" style="background:#009291; color:white; padding:6px 16px; border-radius:20px; font-size:12px; text-decoration:none;">Review Order</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- PRODUCT ITEMS -->
+  <tr><td style="padding:15px;">
+
+    {{items}}
+
+  </td></tr>
+
+  <!-- TOTAL SECTION -->
+        <tr>
+          <td style="padding:15px;">
+            <hr style="border:0; border-top:2px dotted #ccc; margin:5px 0;">
+
+            <table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;">
+              <tr>
+                <td align="right" style="padding:5px 0; color:#000;">Total:</td>
+                <td align="right" style="padding:5px 0; font-weight:700; color:#000;">
+                  ${{orderTotal}}
+                </td>
+              </tr>
+
+              <tr>
+                <td align="right" style="padding:5px 0; color:#000;">Payment method:</td>
+                <td align="right" style="padding:5px 0; font-weight:600; color:#000;">
+                  {{paymentMethod}}
+                </td>
+              </tr>
+
+              <tr>
+                <td align="right" style="padding:5px 0; color:#000;">Shipping method:</td>
+                <td align="right" style="padding:5px 0; font-weight:600; color:#000;">
+                  {{shippingMethod}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+  <!-- DELIVERY ADDRESS -->
+  <tr><td class="section-title">Delivery Address</td></tr>
+  <tr><td style="padding:15px; line-height:24px; font-size:14px;">{{shippingAddress}}</td></tr>
+
+  <!-- COMMENT -->
+  <tr><td class="section-title">Order comments</td></tr>
+  <tr><td style="padding:15px; font-size:14px;">{{orderComments}}</td></tr>
+
+  <!-- BUTTON -->
+  <tr><td style="padding:15px;">
+    <a href="{{reviewOrderLink}}" style="background:#FFD916; color:#000; padding:10px 20px; border-radius:3px; font-size:13px; font-weight:600; text-decoration:none;">
+      Check order status
+    </a>
+  </td></tr>
+
+  <!-- RECENT HISTORY -->
+  <tr>
+    <td style="padding:20px 15px;">
+      <div style="font-size:15px; font-weight:600; margin-bottom:12px;">Recommended for you</div>
+
+      <table cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          {{recentHistory}}
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+</table>
+</td>
+</tr>
+</table>
+
+</body>
+</html>
